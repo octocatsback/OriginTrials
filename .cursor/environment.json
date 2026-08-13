@@ -1,0 +1,17 @@
+{
+  "name": "Origin Trials Docs",
+  "install": "./.cursor/install.sh",
+  "terminals": [
+    {
+      "name": "preview-server",
+      "command": "python3 -m http.server 8000",
+      "description": "Static preview of the docs site and check-token.html at http://localhost:8000"
+    }
+  ],
+  "ports": [
+    {
+      "name": "preview",
+      "port": 8000
+    }
+  ]
+}
