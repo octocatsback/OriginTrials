@@ -6,9 +6,20 @@
  th { text-align: right; }
  #validity { color: #000; background-color: #8f8; }
  #validity.invalid { color: #fff; background-color: #f00; }
+ #browser-note {
+   display: none;
+   max-width: 40em;
+   padding: 0.75em 1em;
+   border: 1px solid #a40000;
+   background-color: #fee;
+   color: #5c0000;
+ }
+ #browser-note.visible { display: block; }
 </style>
 
 <h1>Check an Origin Trial token</h1>
+
+<p id="browser-note" role="status"></p>
 
 <p>
   <label>Paste the token here<br>
@@ -67,11 +78,54 @@
  const usageElem = document.getElementById("usage");
  const featureElem = document.getElementById("feature");
  const expiryElem = document.getElementById("expiry");
- 
- let nacl;
- nacl_factory.instantiate(readyNacl => { nacl = readyNacl; });
+ const browserNoteElem = document.getElementById("browser-note");
 
  const utf8Decoder = new TextDecoder("utf-8", {fatal: true});
+ let nacl;
+
+ // Chrome origin trial tokens are only enabled in official Google Chrome.
+ // Other embedders (Firefox, Chromium, Edge, Opera, WebView) report NotSupported.
+ function chromeEmbedderKind() {
+   const ua = navigator.userAgent;
+   if (/Firefox\//.test(ua) && !/Seamonkey/i.test(ua)) {
+     return "firefox";
+   }
+   if (/Edg\//.test(ua)) {
+     return "edge";
+   }
+   if (/OPR\/|Opera\//.test(ua)) {
+     return "opera";
+   }
+   if (/Chrome\//.test(ua) && (navigator.vendor || "").indexOf("Google") !== -1) {
+     return "chrome";
+   }
+   if (/Chrome\//.test(ua) || /Chromium/.test(ua)) {
+     return "chromium";
+   }
+   return "other";
+ }
+
+ function showBrowserNote() {
+   const kind = chromeEmbedderKind();
+   if (kind === "chrome") {
+     browserNoteElem.classList.remove("visible");
+     browserNoteElem.textContent = "";
+     return;
+   }
+   const names = {
+     firefox: "Firefox",
+     edge: "Microsoft Edge",
+     opera: "Opera",
+     chromium: "Chromium",
+     other: "This browser",
+   };
+   const name = names[kind] || "This browser";
+   browserNoteElem.textContent =
+     name + " is not an authorised web browser for Chrome origin trials. " +
+     "A cryptographically valid token will not enable the experimental feature " +
+     "in this build. Test in official Google Chrome.";
+   browserNoteElem.classList.add("visible");
+ }
 
  function validate() {
    validityElem.textContent = "";
@@ -178,4 +232,8 @@
 
  tokenElem.oninput = validate;
  isTestElem.oninput = validate;
+ showBrowserNote();
+ if (typeof nacl_factory !== "undefined") {
+   nacl_factory.instantiate(readyNacl => { nacl = readyNacl; });
+ }
 </script>
