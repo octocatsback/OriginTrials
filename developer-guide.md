@@ -37,7 +37,9 @@ Each feature that is available as an origin trial can alternatively be enabled o
 
 You can get started experimenting with the new feature on `localhost` either by flipping the flag locally or requesting an origin trial token for `localhost`.
 
-For automated tests, you can enable the feature flag using a Chrome command-line parameter: ```--enable-blink-features=xxxxx```.
+Local flags, tokens, and command-line switches only apply in **Google Chrome**. Firefox, Chromium, Edge, Opera, and other embedders will not enable a Chrome origin trial, even when the token itself is cryptographically valid.
+
+For automated tests, you can enable the feature flag using a Chrome command-line parameter: ```--enable-blink-features=xxxxx```. Use Chrome for these tests; Firefox is not an authorised browser for Chrome origin trials.
 
 ## What is the thinking behind origin trials?
 An exploration of the motivations and reasoning behind origin trials is provided in [the explainer](explainer.md). The TL;DR is that we strongly value the feedback of real web developers (that means you!) during the process of designing and standardizing new features. We believe origin trials provide a good way of encouraging that feedback, while being extremely careful that the experiments aren’t used by sites in production-critical roles or as if they’re finalized features.
@@ -87,9 +89,16 @@ Participation in a trial may require additional criteria to be met before a toke
 
 Yes, origin trials are enabled on a per-page basis.
 
-### 9. Will these experiments work in Opera or other web browsers?
+### 9. Will these experiments work in Firefox, Opera, or other web browsers?
 
-Not today, but if this model proves to work well then it’s possible that other web browsers may build their own origin trials system. The experimental feature implementations likely won’t be compatible between browsers due to the nature of them being experimental.
+No. Tokens from the [Chrome Origin Trials console](https://developers.chrome.com/origintrials/) only enable features in **Google Chrome** (the official Chrome build). They are not honoured in Firefox, Chromium, Microsoft Edge, Opera, WebView, or other embedders. A token can still decode as valid in those browsers; that does not mean the experimental feature is on.
+
+Chrome DevTools reports this as token status `NotSupported` when the trial is not supported in that embedder. See [You're testing in Chrome, not Chromium or another browser](https://developer.chrome.com/docs/web-platform/origin-trial-troubleshooting#youre_testing_in_chrome_not_chromium_or_another_browser).
+
+Firefox and Microsoft Edge run **separate** origin trial programmes. Enrolling in a Firefox or Edge trial will not enable the feature in Chrome, and a Chrome token will not enable the feature in Firefox.
+
+- [Origin trials for Firefox](https://wiki.mozilla.org/Origin_Trials)
+- [Use Origin Trials in Microsoft Edge](https://learn.microsoft.com/microsoft-edge/origin-trials/)
 
 ### 10. Can I request a token for an origin that I don't own?
 

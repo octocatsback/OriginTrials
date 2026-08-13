@@ -12,6 +12,8 @@ Please see the [explainer](explainer.md) to learn more about the problem, and wh
 ## Signing up for an origin trial
 Developers can use the [developer console](https://developers.chrome.com/origintrials/) to request a token to access a feature currently available as an Origin Trial.
 
+These tokens only enable the feature in official **Google Chrome**. Firefox, Chromium, Edge, and other browsers are not authorised embedders for Chrome origin trial tokens. See [Will these experiments work in Firefox, Opera, or other web browsers?](developer-guide.md#9-will-these-experiments-work-in-firefox-opera-or-other-web-browsers).
+
 ## Contents
 In addition to describing the problem, and solution, you'll find information for implementing features as experiments, participating in experiments, and details about how it works in Chrome.
 
