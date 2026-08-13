@@ -4,7 +4,7 @@ Origin trials allow developers to try out new features and give feedback on usab
 
 Once your origin has opted into a trial of an experimental feature you can then build demos and prototypes that your friends and beta testing users can try for the duration of the trial without them needing to flip special flags in Chrome.
 
-You can also run limited production experiments to evaluate the effectiveness of a feature at scale. You must be careful to limit the amount of traffic using the feature, as the trial will automatically disable if is used in more than 0.5% of Chrome page loads (across all sites). This is part of the protections in place to prevent the feature from becoming a defacto standard before the experimentation and standards work have completed.
+You can also run limited production experiments to evaluate the effectiveness of a feature at scale. You must be careful to limit the amount of traffic using the feature, as the trial will automatically disable if it is used in more than 0.5% of Chrome page loads (across all sites). This is part of the protections in place to prevent the feature from becoming a de facto standard before the experimentation and standards work have completed.
 
 ## How do I enable an experimental feature on my origin?
 
@@ -178,7 +178,7 @@ containing page. Finally, this applies to all nested iframes.
 
 The behavior is different when the origin trial enables an experimental feature that is
 also controlled by
-[Permission Policy](https://w3c.github.io/webappsec-permissions-policy/#features).
+[Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/#features).
 Some policy-controlled features must be delegated to an iframe from its parent (see
 [How is a Policy Specified?](https://github.com/w3c/webappsec-permissions-policy/blob/main/permissions-policy-explainer.md#how-is-a-policy-specified)
 in the explainer). For delegation to work, both the parent and the iframe must provide a
@@ -189,7 +189,7 @@ valid token to enable the experimental feature.
 - You can enable an experimental feature as embedded content, as long as you have third-party
 script running in the containing page.
 
-- To enable as embedded content, there are two options to request the appropriate tokens(s):
+- To enable as embedded content, there are two options to request the appropriate token(s):
   1. Register for a token for each target origin.
       - Available for all trials.
       - May be feasible if you have a known, short list of the domains that embed your content.
@@ -214,7 +214,7 @@ individual web sites, and large populations of the web, from depending on experi
 
 Deprecation trials are not subject to such limits as they are not introducing a new feature and
 therefore there is no risk of depending on experimental features. Similarly, trials where
-existing functionality is removed are not constrained as the same risk doesn not apply.
+existing functionality is removed are not constrained as the same risk does not apply.
 
 The standard usage limit for a trial is 0.5% of all Chrome page loads, based on the same
 statistics as in [Chrome Status](https://www.chromestatus.com/metrics/feature/popularity). The
