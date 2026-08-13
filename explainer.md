@@ -45,7 +45,7 @@ We believe these constraints are solvable with ‘origin trials’. **In summary
 
 This design is expanded in detail later, but first consider how this satisfies the constraints we outlined earlier:
 - **Encouraging developers to try features and provide feedback:** This system allows us to effectively communicate with these developers for the first time, and we believe the ability to use new features to build demos and prototypes that can be shared with friends, Twitter and beta testers will compel developers to try out these features. Production sites could run limited experiments to gauge the impact of a feature and provide that data as part of the feedback to the feature teams.
-- **Maintaining our ability to change our implementation:** The time-limited nature of an origin trial means that these features will self destruct after a few months whatever happens. This gives us clear cover for making breaking changes. Additionally, no large site can rely on these features for their full production traffic thanks to the usage constraint, so there is minimal risk in causing it to become a defacto-standard prematurely.
+- **Maintaining our ability to change our implementation:** The time-limited nature of an origin trial means that these features will self destruct after a few months whatever happens. This gives us clear cover for making breaking changes. Additionally, no large site can rely on these features for their full production traffic thanks to the usage constraint, so there is minimal risk in causing it to become a de facto standard prematurely.
 - **Ensuring successful experiments result in eventual interoperability:** Developers will be very aware that the trial they signed up for will end soon, and that their site must therefore rely on proper feature detection (and degrade gracefully without the feature). Assuming the feature is a success we can then communicate any breaking changes to these developers, who can then make the changes and have the feature work with the finalized syntax.
 - **Ensuring unsuccessful experiments are not baked into production websites:** These experimental APIs will all stop working within a few months and developers will be very aware of this when they sign up.
 
@@ -99,7 +99,7 @@ When the usage limits are exceeded for a feature, the feature will be disabled f
  - Feature-implemented Finch switches, that we require them to implement, or
  - If the API is permissioned, the global permissions kill switch which effectively denies permission to access the new API
 
-There are further steps we can take if there is some unforseen issue with the above kill switches, for example:
+There are further steps we can take if there is some unforeseen issue with the above kill switches, for example:
  - Remotely replace the token signing key on clients (effectively invalidates all tokens signed with the previous
     key).
  - Remotely disable the entire Origin Trials framework (disables all features exposed via trials).
