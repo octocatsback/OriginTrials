@@ -12,7 +12,7 @@ Abstract: <a biblio data-biblio-type=informative>Doing Science On The Web</a> su
   problems in bringing new features to the web platform.
   Briefly, the web needs new features, and iteration yields the best designs and implementations for
   those features.
-  However, previous efforts have seen experiments prematurely become de-facto standards, with
+  However, previous efforts have seen experiments prematurely become de facto standards, with
   browser vendors scrambling to implement the features, and web developers coming to rely on
   these features.
   These experimental features became burned-in, and resistant to change (or removal), even though
@@ -114,7 +114,7 @@ from a server to a client. The header's value is represented by the following
   </pre>
 </div>
 
-When the user agent receives a `Origin-Trial` header field, it MUST process it as described in
+When the user agent receives an `Origin-Trial` header field, it MUST process it as described in
 [[#integration]].
 
 <h3 id="meta-tag">The <{meta}> element</h3>
@@ -199,7 +199,7 @@ Issue: does this need special handling for about:blank, blob: urls etc?
 <h3 id="meta-processing">Processing of a <{meta}> tag</h3>
 
 When a <{meta}> element is <a>inserted into a document</a>, if its <{meta/http-equiv}> attribute
-is present and represents a `Origin-Trial`, the user agent must run the following algorithm:
+is present and represents an `Origin-Trial`, the user agent must run the following algorithm:
 
 1. If the <{meta}> element is not a child of a <{head}> element, abort these steps.
 
