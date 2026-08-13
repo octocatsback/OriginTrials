@@ -2,7 +2,7 @@
 
 This document describes why we feel it is important to enable browser vendors and standards designers to experiment on the web, and how we believe it is possible to do safely.
 
-_Note: If you’re a developer interested in how to use origin trials, see [this guide](developer-guide.md). New origin trials are announced on [developers.google.com/web/updates](https://developers.google.com/web/updates/), and a list of active trials are [posted here](https://developers.chrome.com/origintrials/#/trials/active)._
+_Note: If you’re a developer interested in how to use origin trials, see [this guide](developer-guide.md). New origin trials are announced on [developers.google.com/web/updates](https://developers.google.com/web/updates/), and a list of active trials is [posted here](https://developers.chrome.com/origintrials/#/trials/active)._
 
 ## The problem
 It is well known that **iteration and fast feedback cycles are key to designing high quality software**. The process of development is one of designing interfaces and abstractions, attempting to use them or have your friends and colleagues use them, realizing they’re leaky or broken, fixing those problems, and then repeating the cycle.
@@ -55,7 +55,7 @@ And when considering those additional risks we were worried about:
 
 This design also has the additional benefit that developers cannot simply copy paste code using experimental APIs from Stack Overflow as was possible with prefixes.
 
-To summarize this document so far: in order to design good features on the web, the web developer feedback needs to be the most important voice in the standards process. We have been very careful in designing origin trials and are tentatively declaring we believe it is safe way to make that possible.
+To summarize this document so far: in order to design good features on the web, the web developer feedback needs to be the most important voice in the standards process. We have been very careful in designing origin trials and are tentatively declaring we believe it is a safe way to make that possible.
 
 ## High-level design of the solution
 
@@ -91,7 +91,7 @@ Trial tokens are self-contained, verifiable blobs of text, which can safely be e
 
 ### Monitoring and limiting usage
 
-As above, we've defined a cap that usage of a single experimental feature cannot exceed 0.5% of all Chrome page loads
+As above, we've defined a cap that usage of a single experimental feature cannot exceed 0.5% of all Chrome page loads.
 
 To enforce these limits, usage for each feature with an active origin trial will be monitored regularly. The primary source of data will be anonymous usage statistics collected by Chrome (i.e. [UseCounter](https://cs.chromium.org/chromium/src/third_party/blink/renderer/core/frame/use_counter.h)). With these usage statistics, we can determine if the limit is exceeded for each feature.
 
@@ -111,7 +111,7 @@ usage limits were exceeded. Initially, the feature-implemented switch will most
 commonly be used to disable the specific overused feature.
 
 ### Collecting developer feedback
-One of the main goals of origin trials is to enable browser vendors to collect developer feedback to help iterate on new features. With the registration process, we will be able to establish a communication channel with developers. We hope that developers will participate in the community around each experimental feature. Feedback is always valuable, so we'll encourage developers to provide informal/adhoc feedback during the trial, or join the mailing list/GitHub repo/etc. for each feature.
+One of the main goals of origin trials is to enable browser vendors to collect developer feedback to help iterate on new features. With the registration process, we will be able to establish a communication channel with developers. We hope that developers will participate in the community around each experimental feature. Feedback is always valuable, so we'll encourage developers to provide informal/ad hoc feedback during the trial, or join the mailing list/GitHub repo/etc. for each feature.
 
 ## FAQ
 

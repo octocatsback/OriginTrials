@@ -55,8 +55,10 @@
    0x64, 0x90, 0x08, 0x8e, 0xa8, 0xe0, 0x56, 0x3a, 0x04, 0xd0,
  ]);
 
- // Encoded tokens can be at most 6KB; see Chromium trial_token.cc.
+ // Encoded tokens can be at most 6KB; payloads at most 4KB. See Chromium trial_token.cc.
  const kMaxTokenSize = 6144;
+ const kMaxPayloadSize = 4096;
+ const kUsageSubset = "subset";
 
  const tokenElem = document.getElementById("token");
  const isTestElem = document.getElementById("istesttoken");
@@ -96,6 +98,31 @@
    validityElem.textContent = message;
  }
 
+ // Chromium's Base64 decoder accepts standard and URL-safe alphabets, with or without padding.
+ function decodeBase64(text) {
+   let normalized = text.replace(/-/g, "+").replace(/_/g, "/");
+   const pad = normalized.length % 4;
+   if (pad === 1) {
+     throw new Error("Invalid Base64");
+   }
+   if (pad) {
+     normalized += "=".repeat(4 - pad);
+   }
+   return atob(normalized);
+ }
+
+ // Match Chromium: origin must parse as a non-opaque URL.
+ function isNonOpaqueOrigin(value) {
+   if (typeof value !== "string" || !value) {
+     return false;
+   }
+   try {
+     return new URL(value).origin !== "null";
+   } catch (e) {
+     return false;
+   }
+ }
+
  function validate() {
    clearFields();
 
@@ -118,7 +145,7 @@
    // Base64-decode the token into a Uint8Array.
    let tokenStr;
    try {
-     tokenStr = atob(tokenText);
+     tokenStr = decodeBase64(tokenText);
    } catch (e) {
      console.error(e);
      markInvalid("Invalid Base64");
@@ -127,6 +154,11 @@
    const token = new Uint8Array(tokenStr.length);
    for (let i = 0; i < token.length; i++) {
      token[i] = tokenStr.charCodeAt(i);
+   }
+
+   if (token.length < 1) {
+     markInvalid("Token is too short");
+     return;
    }
 
    // Check that the version number is 2 or 3.
@@ -143,8 +175,12 @@
      return;
    }
    const signature = new Uint8Array(token.buffer, 1, 64);
-   const payloadLength = new DataView(token.buffer, 65, 4).getInt32(0, /*littleEndian=*/false);
+   const payloadLength = new DataView(token.buffer, 65, 4).getUint32(0, /*littleEndian=*/false);
    const payload = new Uint8Array(token.buffer, 69);
+   if (payloadLength > kMaxPayloadSize) {
+     markInvalid("Payload is too long");
+     return;
+   }
    if (payload.length !== payloadLength) {
      markInvalid("Token is " + payload.length + " bytes; expected " + payloadLength);
      return;
@@ -181,27 +217,56 @@
      return;
    }
 
-   if (!obj.origin || !obj.feature) {
+   if (typeof obj.origin !== "string" || typeof obj.feature !== "string" ||
+       !("expiry" in obj)) {
      markInvalid("Token is missing required fields");
      originElem.textContent = obj.origin || "";
      featureElem.textContent = obj.feature || "";
+     expiryElem.textContent = obj.expiry == null ? "" : String(obj.expiry);
      return;
    }
 
    originElem.textContent = obj.origin;
-   subdomainElem.textContent = obj.isSubdomain ? "Yes" : "No";
-   thirdpartyElem.textContent = obj.isThirdParty ? "Yes" : "No";
-   usageElem.textContent = obj.usage;
    featureElem.textContent = obj.feature;
 
-   const expiry = Number(obj.expiry);
-   if (!Number.isFinite(expiry)) {
-     markInvalid("Expiry value wasn't an integer");
-     expiryElem.textContent = obj.expiry;
+   if (!isNonOpaqueOrigin(obj.origin)) {
+     markInvalid("Origin is not a valid origin URL");
+     return;
+   }
+   if (!obj.feature) {
+     markInvalid("Feature name is empty");
      return;
    }
 
-   const expiryDate = new Date(expiry * 1000);
+   if ("isSubdomain" in obj && typeof obj.isSubdomain !== "boolean") {
+     markInvalid("isSubdomain must be a boolean");
+     return;
+   }
+   subdomainElem.textContent = obj.isSubdomain ? "Yes" : "No";
+
+   if (version === 3) {
+     if ("isThirdParty" in obj && typeof obj.isThirdParty !== "boolean") {
+       markInvalid("isThirdParty must be a boolean");
+       return;
+     }
+     if ("usage" in obj && obj.usage !== "" && obj.usage !== kUsageSubset) {
+       markInvalid("Usage must be empty or \"subset\"");
+       return;
+     }
+     thirdpartyElem.textContent = obj.isThirdParty ? "Yes" : "No";
+     usageElem.textContent = obj.usage === kUsageSubset ? "subset" : "None";
+   } else {
+     thirdpartyElem.textContent = "No";
+     usageElem.textContent = "None";
+   }
+
+   if (!Number.isInteger(obj.expiry) || obj.expiry <= 0) {
+     markInvalid("Expiry value wasn't a positive integer");
+     expiryElem.textContent = String(obj.expiry);
+     return;
+   }
+
+   const expiryDate = new Date(obj.expiry * 1000);
    expiryElem.textContent = expiryDate.toLocaleString();
    if (!(expiryDate > new Date())) {
      markInvalid("Expired");
